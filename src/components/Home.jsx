@@ -1,5 +1,8 @@
-
+import {Link} from "react-router"
 
 export default function Home(){
-    return <><p>Home</p></>
+    return <>
+    <p>PokeRanker</p>
+    <button type = "button" className = "navButton"><Link to="/quickrank">Get Started</Link></button>
+    </>
 }
