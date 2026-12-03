@@ -5,6 +5,7 @@ import Header from "./components/Header.jsx"
 import Footer from "./components/Footer.jsx"
 import Home from "./components/Home.jsx"
 import QuickRank from "./components/QuickRank.jsx"
+import Standings from "./components/Standings.jsx"
 
 import {useState, useEffect, useMemo} from "react"
 
@@ -29,7 +30,7 @@ function App() {
       <Route path="/" element = {<Home/>}/>
       <Route path="/about" element = {<About/>}/>
       <Route path="/quickrank" element = {<QuickRank indexGen = {indexGen} setRank = {setRank}/>}/>\
-      <Route path="/standings" element = {<Standings/>}/>
+      <Route path="/standings" element = {<Standings ranks = {tierRanks}/>}/>
     </Routes>
     <Footer/>
     </>
