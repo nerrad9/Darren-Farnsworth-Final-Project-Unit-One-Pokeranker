@@ -28,7 +28,8 @@ function App() {
     <Routes>
       <Route path="/" element = {<Home/>}/>
       <Route path="/about" element = {<About/>}/>
-      <Route path="/quickrank" element = {<QuickRank indexGen = {indexGen} setRank = {setRank}/>}/>
+      <Route path="/quickrank" element = {<QuickRank indexGen = {indexGen} setRank = {setRank}/>}/>\
+      <Route path="/standings" element = {<Standings/>}/>
     </Routes>
     <Footer/>
     </>
