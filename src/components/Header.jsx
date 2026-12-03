@@ -5,6 +5,7 @@ export default function Header(){
     <nav>
         <button type = "button" className = "navButton"><Link to="/about">About</Link></button>
         <button type = "button" className = "navButton"><Link to="/quickrank">Rank</Link></button>
+        <button type = "button" className = "navButton"><Link to="/standings">Standings</Link></button>
     </nav>
     </>
 }
