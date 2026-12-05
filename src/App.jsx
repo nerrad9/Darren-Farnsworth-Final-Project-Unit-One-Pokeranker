@@ -23,13 +23,14 @@ function* giveIndex(){
 function App() {
   const [tierRanks, setRank] = useState(() => Array(1025).fill(null))
   const indexGen = useMemo(() => giveIndex(), [])
+  const [currPoke, setPoke] = useState(()=>indexGen.next().value)
   return (
     <>
     <Header/>
     <Routes>
       <Route path="/" element = {<Home/>}/>
       <Route path="/about" element = {<About/>}/>
-      <Route path="/quickrank" element = {<QuickRank indexGen = {indexGen} setRank = {setRank}/>}/>\
+      <Route path="/quickrank" element = {<QuickRank curr = {currPoke} set = {setPoke} indexGen = {indexGen} setRank = {setRank}/>}/>\
       <Route path="/standings" element = {<Standings ranks = {tierRanks}/>}/>
     </Routes>
     <Footer/>
