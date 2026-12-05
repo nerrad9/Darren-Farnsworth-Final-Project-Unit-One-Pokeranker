@@ -1,17 +1,17 @@
 import {useState} from 'react'
 
-export default function QuickRank({indexGen, setRank}){
-    const [currPoke, setPoke] = useState(()=>indexGen.next().value)
+export default function QuickRank({curr, set, indexGen, setRank}){
+    
     function handleRank(rank){
-        setRank(prev => {let n = [...prev]; n[currPoke] = rank; return n})
-        setPoke(indexGen.next().value)
+        setRank(prev => {let n = [...prev]; n[curr] = rank; return n})
+        set(indexGen.next().value)
     }
-    if(currPoke == -1){return <>
+    if(curr == -1){return <>
     <p>All Pokemon have been ranked!</p>
     <button type = "button">See Standings</button>
     </>}
     return <>
-    <img className = "pokeImgQuick" src = {`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${currPoke+1}.png`}/>
+    <img className = "pokeImgQuick" src = {`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${curr+1}.png`}/>
     <button onClick={() => handleRank("S")}>S</button>
     <button onClick={() => handleRank("A")}>A</button>
     <button onClick={() => handleRank("B")}>B</button>
