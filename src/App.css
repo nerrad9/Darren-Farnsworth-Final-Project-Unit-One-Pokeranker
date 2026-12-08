@@ -1,9 +1,16 @@
+@import url('https://fonts.cdnfonts.com/css/pokemon-solid');
 :root{
     --red:#ee1515;
     --dred:#cc0000;
     --black:#222224;
     --white:#ffffff;
     --hover:#d4d4d4;
+    --yellow:#FFCB05;
+}
+html body #root{
+    min-height:100dvh;
+    display: flex;
+    flex-direction: column;
 }
 * {
   box-sizing: border-box;
@@ -17,6 +24,7 @@ body{
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
+    height:100%;
 }
 .header{
     background-color:var(--red);
@@ -43,10 +51,43 @@ body{
 .navButton:hover{
     background-color:var(--hover);
 }
+
+.home{
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content: center;
+    gap: 1rem;
+    flex:1;
+}
+.getStarted{
+    background-color: var(--white);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.5rem 1.25rem;
+    border: 4px solid var(--black);
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+}
+.getStarted a{
+    color:var(--black);
+    text-decoration: none;
+}
+
+.title{
+    font-family: 'Pokemon Solid', sans-serif;
+    color:var(--yellow);
+    font-size:4rem;
+    -webkit-text-stroke: 1px var(--black);
+    letter-spacing:4px;
+}
+
 .footer{
     background-color:var(--black);
     border-top: 6px solid var(--black);
     text-align: center;
     padding:1.25rem;
     color:var(--white);
+    margin-top:auto;
 }
