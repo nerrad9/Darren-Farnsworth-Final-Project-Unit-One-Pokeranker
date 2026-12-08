@@ -25,7 +25,7 @@ function App() {
   const indexGen = useMemo(() => giveIndex(), [])
   const [currPoke, setPoke] = useState(()=>indexGen.next().value)
   return (
-    <>
+    <body>
     <Header/>
     <Routes>
       <Route path="/" element = {<Home/>}/>
@@ -34,7 +34,7 @@ function App() {
       <Route path="/standings" element = {<Standings ranks = {tierRanks}/>}/>
     </Routes>
     <Footer/>
-    </>
+    </body>
   )
 }
 
