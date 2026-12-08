@@ -43,3 +43,10 @@ body{
 .navButton:hover{
     background-color:var(--hover);
 }
+.footer{
+    background-color:var(--black);
+    border-top: 6px solid var(--black);
+    text-align: center;
+    padding:1.25rem;
+    color:var(--white);
+}
