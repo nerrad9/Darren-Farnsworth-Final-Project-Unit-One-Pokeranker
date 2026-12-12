@@ -3,9 +3,9 @@ import {Link} from "react-router"
 export default function Header(){
     return <>
     <nav className = "header">
-        <button type = "button" className = "navButton"><Link to="/about">About</Link></button>
-        <button type = "button" className = "navButton"><Link to="/quickrank">Rank</Link></button>
-        <button type = "button" className = "navButton"><Link to="/standings">Standings</Link></button>
+        <Link to="/about"><button type = "button" className = "navButton">About</button></Link>
+        <Link to="/quickrank"><button type = "button" className = "navButton">Rank</button></Link>
+        <Link to="/standings"><button type = "button" className = "navButton">Standings</button></Link>
     </nav>
     </>
 }
