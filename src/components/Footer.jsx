@@ -1,5 +1,5 @@
 
 
 export default function Footer(){
-    return <><footer className="footer">&copy; Darren Farnsworth 2026</footer></>
+    return <footer className="footer">&copy; Darren Farnsworth 2026</footer>
 }
