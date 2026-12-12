@@ -1,7 +1,7 @@
-
+import AboutForm from "./Form.jsx"
 
 export default function About(){
-    return <>
+    return <div className = "aboutPage">
     <h2 className ="aboutHeader">About PokeRanker</h2>
     <p className ="aboutText">
         PokeRanker is a simple tool created to solve the massive scope creep problem known as the PokeDex.  
@@ -12,6 +12,7 @@ export default function About(){
         Once all are sorted you are able to further refine your opinions using our True Rank system.
         This uses a multiplayer implementation of the Elo system, with your previous Quick Rank tier list as the starting Elo for every Pokemon.
     </p>
+    <br/>
     <h2 className ="aboutHeader">Thanks</h2>
     <p className ="aboutText">
         PokeRanker is made possible by viewers like you.
@@ -19,5 +20,7 @@ export default function About(){
         With the rise of AI, webscraping is dead and simple projects like this would have no data to work with if it wasn't for the unsung heroes hosting public API's.
         Please make sure to send the people who create and host these API's love and be responsible when utilizing public API endpoints. 
     </p>
-    </>
+    <br/>
+    <AboutForm/>
+    </div>
 }
