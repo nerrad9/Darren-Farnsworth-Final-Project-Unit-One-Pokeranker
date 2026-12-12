@@ -1,4 +1,4 @@
-
+import AboutForm from "./Form.jsx"
 
 export default function About(){
     return <>
@@ -19,5 +19,6 @@ export default function About(){
         With the rise of AI, webscraping is dead and simple projects like this would have no data to work with if it wasn't for the unsung heroes hosting public API's.
         Please make sure to send the people who create and host these API's love and be responsible when utilizing public API endpoints. 
     </p>
+    <AboutForm/>
     </>
 }
