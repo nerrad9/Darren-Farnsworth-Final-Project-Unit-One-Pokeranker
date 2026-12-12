@@ -6,7 +6,7 @@ export default function Standings({ranks}){
     ranks.forEach((t, ind)=>{tiers[t]?.push(ind)})
     return <>
     <div className = "tierlist">
-        {Object.keys(tiers).map((l) => <Tier letter = {l} tiers = {tiers}/>)}
+        {Object.keys(tiers).map((l) => <Tier key = {l} letter = {l} tiers = {tiers}/>)}
     </div>
     </>
 }

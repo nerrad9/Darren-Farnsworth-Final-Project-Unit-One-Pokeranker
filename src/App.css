@@ -29,10 +29,17 @@ body{
 .header{
     background-color:var(--red);
     border-bottom:6px solid var(--black);
-    padding: 1rem 2rem;
+    padding: 1rem 0rem;
     display: flex;
     justify-content: center;
     gap: 1rem;
+}
+.headDiv{
+    background-color:var(--red);
+    display: flex;
+    flex-direction:column;
+    justify-content: center;
+    text-align:center;
 }
 .navButton{
     background-color: var(--white);
