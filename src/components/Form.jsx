@@ -42,7 +42,7 @@ export default function AboutForm(){
             <textarea className = "formInp" name = "mess" value={mess} onChange={handle}/>
         </label>
         {error && <p className = "formError">{error}</p>}
-        {sub && <p className = "formSucc">Feedback sent to an inbox noone checks</p>}
+        {sub && <p className = "formSucc">Feedback sent to an inbox no one checks</p>}
         <button className="formSub" type="submit">Submit</button>
     </form>
     </>

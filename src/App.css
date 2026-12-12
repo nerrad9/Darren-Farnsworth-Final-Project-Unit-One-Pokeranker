@@ -154,3 +154,25 @@ main{
     height: 76px;
     object-fit: contain;
 }
+.form {
+    display: flex;
+    flex-direction: column;
+    max-width: 480px;
+}
+.formLabel {
+    display: flex;
+    flex-direction: column;
+}
+textarea.formInp {
+    min-height: 110px;
+    resize: vertical;
+}
+.formError {
+    color: #b91c1c;
+}
+.formSucc {
+    color: #15803d;
+}
+.aboutPage{
+    padding: 0 2rem;
+}
