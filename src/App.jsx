@@ -26,12 +26,12 @@ function App() {
   const [currPoke, setPoke] = useState(()=>indexGen.next().value)
   return (
     <>
-    <Header/>
+    
     <Routes>
       <Route path="/" element = {<Home/>}/>
-      <Route path="/about" element = {<About/>}/>
-      <Route path="/quickrank" element = {<QuickRank curr = {currPoke} set = {setPoke} indexGen = {indexGen} setRank = {setRank}/>}/>\
-      <Route path="/standings" element = {<Standings ranks = {tierRanks}/>}/>
+      <Route path="/about" element = {<><Header/><About/></>}/>
+      <Route path="/quickrank" element = {<><Header/><QuickRank curr = {currPoke} set = {setPoke} indexGen = {indexGen} setRank = {setRank}/></>}/>\
+      <Route path="/standings" element = {<><Header/><Standings ranks = {tierRanks}/></>}/>
     </Routes>
     <Footer/>
     </>
