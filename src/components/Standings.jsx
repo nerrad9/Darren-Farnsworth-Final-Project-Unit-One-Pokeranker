@@ -1,4 +1,3 @@
-
 import Tier from "./Tier.jsx"
 
 export default function Standings({ranks}){
