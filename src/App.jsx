@@ -24,7 +24,7 @@ function* giveIndex(tierRanks){
 function App() {
   const [tierRanks, setRank] = useState(() => {
     const saved = localStorage.getItem('tierRanks')
-    return saved ? JSON.parse(saved) : Array(1025).fill(null)
+    return saved ? JSON.parse(saved) : Array(1025).fill("A")
   })
   const [elo, setElo] = useState(() => {
     const saved = localStorage.getItem('elo')
@@ -61,7 +61,7 @@ function App() {
       <Route path="/rank" element = {<><Header/><TrueRank tier = {tierRanks}/></>}/>
       <Route path="/standings" element = {<><Header/><Standings ranks = {tierRanks}/></>}/>
     </Routes>
-    <Footer tier = {tierRanks} elo = {elo}/>
+    <Footer/>
     </>
   )
 }

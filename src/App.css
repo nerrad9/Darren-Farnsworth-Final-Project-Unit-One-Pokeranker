@@ -175,3 +175,12 @@ textarea.formInp {
 .aboutPage{
     padding: 0 2rem;
 }
+.clear{
+    background-color: transparent;
+    color: #a0a0a0;
+    border: 1px solid #444444;
+    border-radius: 6px;
+    padding: .2rem .2rem;
+    font-size: 1rem;
+    margin: 1rem;
+}
