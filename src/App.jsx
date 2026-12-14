@@ -11,6 +11,7 @@ import Standings from "./components/Standings.jsx"
 import {useState, useMemo, useRef, useEffect} from "react"
 
 
+//constantly gives a random number from 1-1025 then ends
 function* giveIndex(tierRanks){
   let indices = tierRanks.map((rank, ind) => (rank === null ? ind : null)).filter((ind) => ind !== null)
   for (let i = indices.length - 1; i > 0; i--) {
@@ -22,6 +23,7 @@ function* giveIndex(tierRanks){
 }
 
 function App() {
+  //local storage
   const [tierRanks, setRank] = useState(() => {
     const saved = localStorage.getItem('tierRanks')
     return saved ? JSON.parse(saved) : Array(1025).fill("A")
@@ -33,13 +35,15 @@ function App() {
   useEffect(() => {
     localStorage.setItem('tierRanks', JSON.stringify(tierRanks));
   }, [tierRanks])
-
   useEffect(() => {
     localStorage.setItem('elo', JSON.stringify(elo));
   }, [elo])
 
+  //use memo here stops it from mounting/unmounting at random
   const indexGen = useMemo(() => giveIndex(tierRanks), [])
   const [currPoke, setPoke] = useState(()=>indexGen.next().value)
+
+  //a tripwire to convert ranks to starting elos exactly once
   const tierToElo = useRef(!elo.every(score => score === 0))
   useEffect(()=>{
     if (!tierToElo.current && !tierRanks.includes(null)){
