@@ -26,7 +26,7 @@ function App() {
   //local storage
   const [tierRanks, setRank] = useState(() => {
     const saved = localStorage.getItem('tierRanks')
-    return saved ? JSON.parse(saved) : Array(1025).fill("A")
+    return saved ? JSON.parse(saved) : Array(1025).fill(null)
   })
   const [elo, setElo] = useState(() => {
     const saved = localStorage.getItem('elo')
