@@ -5,7 +5,7 @@ export default function Header(){
     <h1 className = "title">PokeRanker</h1>
     <nav className = "navbar">
         <Link to="/about"><button type = "button" className = "navButton">About</button></Link>
-        <Link to="/quickrank"><button type = "button" className = "navButton">Rank</button></Link>
+        <Link to="/rank"><button type = "button" className = "navButton">Rank</button></Link>
         <Link to="/standings"><button type = "button" className = "navButton">Standings</button></Link>
     </nav>
     </header>
