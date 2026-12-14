@@ -5,9 +5,10 @@ import Header from "./components/Header.jsx"
 import Footer from "./components/Footer.jsx"
 import Home from "./components/Home.jsx"
 import QuickRank from "./components/QuickRank.jsx"
+import TrueRank from "./components/TrueRank.jsx"
 import Standings from "./components/Standings.jsx"
 
-import {useState, useMemo} from "react"
+import {useState, useMemo, useEffect} from "react"
 
 
 function* giveIndex(){
@@ -22,8 +23,20 @@ function* giveIndex(){
 
 function App() {
   const [tierRanks, setRank] = useState(() => Array(1025).fill(null))
+  const [elo, setElo] = useState(() => Array(1025).fill(0))
   const indexGen = useMemo(() => giveIndex(), [])
   const [currPoke, setPoke] = useState(()=>indexGen.next().value)
+  const tierToElo = useRef(false)
+  useEffect(()=>{
+    if (!tierToElo && !tierRanks.includes(null)){
+      const temp = {S:1600,A:1400,B:1200,C:1000,F:800}
+      //v sneaky ?? 1000 because I am stupid and will surely fault in about 30 minutes 
+      const init = tierRanks.map(rank => temp[rank]??1000)
+      setElo(init)
+      //again, im sure I will somehow accidentally touch tierRanks and hard reset every Elo if I dont do this 
+      tierToElo.current = true
+    }
+  },[tierRanks])
   return (
     <>
     
@@ -31,6 +44,7 @@ function App() {
       <Route path="/" element = {<Home/>}/>
       <Route path="/about" element = {<><Header/><About/></>}/>
       <Route path="/quickrank" element = {<><Header/><QuickRank curr = {currPoke} set = {setPoke} indexGen = {indexGen} setRank = {setRank}/></>}/>\
+      <Route path="/truerank" element = {<><Header/><TrueRank tier = {tierRanks}/></>}/>\
       <Route path="/standings" element = {<><Header/><Standings ranks = {tierRanks}/></>}/>
     </Routes>
     <Footer/>
