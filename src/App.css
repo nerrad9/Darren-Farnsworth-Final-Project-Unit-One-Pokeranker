@@ -184,3 +184,14 @@ textarea.formInp {
     font-size: 1rem;
     margin: 1rem;
 }
+
+.pokeDivTrue {
+    border: 3px solid transparent;
+    border-radius: 8px;
+}
+
+.pokeDivTrueselected {
+    border: 3px solid transparent;
+    border-radius: 8px;
+    border-color: #4caf50;
+}
