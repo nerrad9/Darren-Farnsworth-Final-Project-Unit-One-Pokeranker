@@ -186,7 +186,11 @@ textarea.formInp {
 }
 
 .pokeDivTrue {
-    border: 3px solid transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid #ddd;
+    background-color: #f9f9f9;
     border-radius: 8px;
 }
 
@@ -194,4 +198,30 @@ textarea.formInp {
     border: 3px solid transparent;
     border-radius: 8px;
     border-color: #4caf50;
+}
+
+.trueInfo {
+    text-align: center;
+    margin: 1rem;
+}
+
+.trueGrid {
+    display: grid;
+    /*caps grid to 5 wide  */
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+.submitElo {
+    display: block;
+    margin: 2rem auto 2rem;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #111;
+    background-color: #fff;
+    border: 2px solid #111;
+    border-radius: 999px;
 }

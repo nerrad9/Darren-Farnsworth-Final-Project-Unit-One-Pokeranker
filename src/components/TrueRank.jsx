@@ -1,9 +1,9 @@
 import PokeImg from "./PokeImg.jsx"
 import {useState, useMemo} from 'react'
 
-export default function TrueRank({tier, elo}){
+export default function TrueRank({elo, setElo}){
     const [sel, setSel] = useState([])
-    const close = useMemo(() => getClosest(tier), [tier])
+    const close = useMemo(() => getClosest(elo), [elo])
 
     function toggleSelect(index) {
         setSel((prev) => {
@@ -32,7 +32,23 @@ export default function TrueRank({tier, elo}){
         return map.slice(bestStartIndex, bestStartIndex + 25).map(item => item.ind)
     }
     function processElo(close, sel){
-        return
+        const winners = sel
+        const losers = close.filter((index) => !sel.includes(index))
+        const K = 8
+        const updatedElo = [...elo]
+        for (const winInd of winners) {
+            for (const loseInd of losers) {
+                const ratingW = elo[winInd]
+                const ratingL = elo[loseInd]
+
+                const expectedW = 1 / (1 + 10 ** ((ratingL - ratingW) / 400))
+                const expectedL = 1 - expectedW
+
+                updatedElo[winInd] += K * (1 - expectedW)
+                updatedElo[loseInd] += K * (0 - expectedL)
+            }
+        }
+        setElo(updatedElo.map((score) => Math.round(score)))
     }
     function handleSubmit(){
         processElo(close, sel)
@@ -43,7 +59,7 @@ export default function TrueRank({tier, elo}){
     <h2 className = "trueInfo">Please select 3-7 Pokemon</h2>
     <div className = "trueGrid">
         {close.map((num) => {
-            const isSelected = sel.includes(num);
+            const isSelected = sel.includes(num)
             return (
                 <div key={num} onClick={() => toggleSelect(num)} className={`pokeDivTrue${isSelected ? "selected" : ""}`}>
                 <PokeImg className="pokeImgTrue" num={num + 1} />
