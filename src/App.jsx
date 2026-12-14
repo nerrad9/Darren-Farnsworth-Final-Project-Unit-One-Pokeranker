@@ -11,8 +11,8 @@ import Standings from "./components/Standings.jsx"
 import {useState, useMemo, useRef, useEffect} from "react"
 
 
-function* giveIndex(){
-  let indices = Array.from({length:1025},(_,ind) =>ind)
+function* giveIndex(tierRanks){
+  let indices = tierRanks.map((rank, ind) => (rank === null ? ind : null)).filter((ind) => ind !== null)
   for (let i = indices.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [indices[i], indices[j]] = [indices[j], indices[i]];
@@ -22,11 +22,25 @@ function* giveIndex(){
 }
 
 function App() {
-  const [tierRanks, setRank] = useState(() => Array(1025).fill(null))
-  const [elo, setElo] = useState(() => Array(1025).fill(0))
-  const indexGen = useMemo(() => giveIndex(), [])
+  const [tierRanks, setRank] = useState(() => {
+    const saved = localStorage.getItem('tierRanks')
+    return saved ? JSON.parse(saved) : Array(1025).fill(null)
+  })
+  const [elo, setElo] = useState(() => {
+    const saved = localStorage.getItem('elo')
+    return saved ? JSON.parse(saved) : Array(1025).fill(0)
+  })
+  useEffect(() => {
+    localStorage.setItem('tierRanks', JSON.stringify(tierRanks));
+  }, [tierRanks])
+
+  useEffect(() => {
+    localStorage.setItem('elo', JSON.stringify(elo));
+  }, [elo])
+
+  const indexGen = useMemo(() => giveIndex(tierRanks), [])
   const [currPoke, setPoke] = useState(()=>indexGen.next().value)
-  const tierToElo = useRef(false)
+  const tierToElo = useRef(!elo.every(score => score === 0))
   useEffect(()=>{
     if (!tierToElo.current && !tierRanks.includes(null)){
       const temp = {S:1600,A:1400,B:1200,C:1000,F:800}
@@ -47,7 +61,7 @@ function App() {
       <Route path="/rank" element = {<><Header/><TrueRank tier = {tierRanks}/></>}/>
       <Route path="/standings" element = {<><Header/><Standings ranks = {tierRanks}/></>}/>
     </Routes>
-    <Footer/>
+    <Footer tier = {tierRanks} elo = {elo}/>
     </>
   )
 }
