@@ -58,7 +58,7 @@ function App() {
       <Route path="/" element = {<Home/>}/>
       <Route path="/about" element = {<><Header/><About/></>}/>
       <Route path="/rank" element = {<><Header/>{tierToElo.current?<TrueRank elo = {elo} setElo = {setElo}/>:<QuickRank curr = {currPoke} set = {setPoke} indexGen = {indexGen} setRank = {setRank}/>}</>}/>
-      <Route path="/standings" element = {<><Header/><Standings ranks = {tierRanks}/></>}/>
+      <Route path="/standings" element = {<><Header/><Standings ranks = {tierRanks} elo = {elo}/></>}/>
     </Routes>
     <Footer/>
     </>

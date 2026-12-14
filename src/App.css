@@ -115,10 +115,10 @@ main{
 .tierList {
     width: 100%;
     max-width: 1100px;
-    padding: 0 1rem;
     display: flex;
     flex-direction: column;
 }
+
 .tier {
     display: flex;
     align-items: stretch;
@@ -224,4 +224,56 @@ textarea.formInp {
     background-color: #fff;
     border: 2px solid #111;
     border-radius: 999px;
+}
+.submitElo:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.standingsToggle {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    border-bottom:3px solid var(--black);
+    padding: 1rem;
+}
+
+.toggleBtn {
+    padding: 0.5rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #111;
+    background-color: #fff;
+    border: 2px solid #111;
+    border-radius: 999px;
+}
+
+.eloList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 550px;
+    margin: 0 auto 2.5rem;
+    padding: 0 1rem;
+}
+
+.pokeElo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.eloPokeImg {
+    width: 192px;
+    height: 192px;
+    object-fit: contain;
+}
+
+.eloText {
+    margin: 0;
+    font-size: 1rem;
+    min-width: 90px;
+    font-weight: bold;
 }
