@@ -7,7 +7,7 @@ import Home from "./components/Home.jsx"
 import QuickRank from "./components/QuickRank.jsx"
 import Standings from "./components/Standings.jsx"
 
-import {useState, useEffect, useMemo} from "react"
+import {useState, useMemo} from "react"
 
 
 function* giveIndex(){
