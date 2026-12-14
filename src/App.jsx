@@ -8,7 +8,7 @@ import QuickRank from "./components/QuickRank.jsx"
 import TrueRank from "./components/TrueRank.jsx"
 import Standings from "./components/Standings.jsx"
 
-import {useState, useMemo, useEffect} from "react"
+import {useState, useMemo, useRef, useEffect} from "react"
 
 
 function* giveIndex(){
@@ -28,7 +28,7 @@ function App() {
   const [currPoke, setPoke] = useState(()=>indexGen.next().value)
   const tierToElo = useRef(false)
   useEffect(()=>{
-    if (!tierToElo && !tierRanks.includes(null)){
+    if (!tierToElo.current && !tierRanks.includes(null)){
       const temp = {S:1600,A:1400,B:1200,C:1000,F:800}
       //v sneaky ?? 1000 because I am stupid and will surely fault in about 30 minutes 
       const init = tierRanks.map(rank => temp[rank]??1000)
@@ -37,14 +37,14 @@ function App() {
       tierToElo.current = true
     }
   },[tierRanks])
+
   return (
     <>
-    
     <Routes>
       <Route path="/" element = {<Home/>}/>
       <Route path="/about" element = {<><Header/><About/></>}/>
-      <Route path="/quickrank" element = {<><Header/><QuickRank curr = {currPoke} set = {setPoke} indexGen = {indexGen} setRank = {setRank}/></>}/>\
-      <Route path="/truerank" element = {<><Header/><TrueRank tier = {tierRanks}/></>}/>\
+      <Route path="/rank" element = {<><Header/>{tierToElo.current?<TrueRank tier = {tierRanks}/>:<QuickRank curr = {currPoke} set = {setPoke} indexGen = {indexGen} setRank = {setRank}/>}</>}/>
+      <Route path="/rank" element = {<><Header/><TrueRank tier = {tierRanks}/></>}/>
       <Route path="/standings" element = {<><Header/><Standings ranks = {tierRanks}/></>}/>
     </Routes>
     <Footer/>
