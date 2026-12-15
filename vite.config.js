@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+base: '/Darren-Farnsworth-Final-Project-Unit-One-Pokeranker/',
 export default defineConfig({
   plugins: [react()],
 })
